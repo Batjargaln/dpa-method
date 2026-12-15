@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DPA minimal design tokens",
+  "description": "Subset of the W3C Design Tokens Community Group format. Draft v0.1. An object with $value is a token; any other object is a group of tokens or groups.",
+  "type": "object",
+  "patternProperties": {
+    "^[a-z][a-zA-Z0-9]*$": {
+      "if": { "type": "object", "required": ["$value"] },
+      "then": { "$ref": "#/definitions/token" },
+      "else": { "$ref": "#" }
+    }
+  },
+  "definitions": {
+    "token": {
+      "type": "object",
+      "required": ["$value", "$type"],
+      "properties": {
+        "$value": {},
+        "$type": { "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "number", "shadow", "typography"] },
+        "$description": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# DPA gates — reference implementation for React + TypeScript + Storybook.
+# Draft v0.1: not yet exercised end to end in a pilot. Adjust package scripts to your repo.
+# scripts/token-lint.mjs is not included yet (planned for v0.2); supply your own or skip that step.
+name: dpa-gates
+on: [pull_request]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Types
+        run: npx tsc --noEmit
+      - name: Lint with accessibility rules
+        run: npx eslint . --max-warnings=0
+      - name: Token lint (no raw values)
+        run: node scripts/token-lint.mjs
+      - name: Build Storybook
+        run: npm run build-storybook --quiet
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: axe-core on every story
+        # e.g. @storybook/test-runner with axe-playwright; fail on critical/serious
+        run: npx test-storybook --ci
+      - name: Visual diff
+        run: npx playwright test tests/visual --reporter=line
