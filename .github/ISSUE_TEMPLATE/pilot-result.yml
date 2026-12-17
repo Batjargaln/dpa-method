@@ -1,0 +1,29 @@
+name: Share a pilot result
+description: Your team finished a DPA pilot and is willing to share the measurement sheet.
+title: "Pilot result: <organization or 'anonymous'>"
+labels: ["pilot-result"]
+body:
+  - type: markdown
+    attributes:
+      value: Share only what your organization has approved. You can attach the completed pilot/measurement-sheet.md or paste the comparison table.
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Comparison (baseline average vs pilot)
+      description: Design-to-merge days, axe critical+serious at first PR, manual accessibility findings, review rounds, who built it.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What the gates caught and what a human still had to fix
+  - type: dropdown
+    id: naming
+    attributes:
+      label: May the organization be named in ROADMAP.md?
+      options:
+        - "Yes, written permission is given here"
+        - "No, list it anonymously"
+        - "Do not list it"
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+name: Run a DPA pilot
+description: Your team wants to try DPA on one real screen for three weeks. Free; nothing is published without your written permission.
+title: "Pilot request: <organization>"
+labels: ["pilot"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest. Read [PILOT-KIT.md](../blob/main/PILOT-KIT.md) first; it explains the three weeks and what the team needs.
+        Do not put personal data or anything confidential in this issue. If you prefer not to post publicly, say so below and we will move to email.
+  - type: input
+    id: org
+    attributes:
+      label: Organization and team
+      description: For example "City web team", "University design studio", "Nonprofit product team".
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Organization type
+      options:
+        - Nonprofit or civic-tech project
+        - Public body (government, library, school district)
+        - University or college
+        - Company
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: screen
+    attributes:
+      label: Candidate screen or component
+      description: One designed but not yet built screen of medium complexity (a form, a settings page, a list with filters).
+  - type: input
+    id: stack
+    attributes:
+      label: Front-end stack and design tool
+      description: For example "React + TypeScript, Figma". DPA is stack-agnostic; this helps prepare the setup call.
+  - type: input
+    id: when
+    attributes:
+      label: When could you start?
+  - type: checkboxes
+    id: contact
+    attributes:
+      label: Contact
+      options:
+        - label: Please continue by email instead of in this public issue

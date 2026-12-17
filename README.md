@@ -42,6 +42,10 @@ Every adopting team records the same three numbers before and after (see [pilot/
 
 Results from pilots are listed in [ROADMAP.md](ROADMAP.md) as they are reported, with the organization's permission.
 
+## Run a pilot
+
+Three weeks, one real screen, three numbers, free. Read [PILOT-KIT.md](PILOT-KIT.md), then open a [pilot request](../../issues/new?template=pilot-request.yml). If you would rather not post publicly, say so in the request and the conversation moves to email.
+
 ## Status
 
 Version 0.1 (December 2026): method and pilot kit published; pipeline template in draft; first pilot invitations being prepared. See [CHANGELOG.md](CHANGELOG.md).
